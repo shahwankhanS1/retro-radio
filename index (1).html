@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dusty Dial Radio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+
+  <main class="saloon">
+    <header class="sign" aria-label="Dusty Dial Radio">
+      <div class="sign-board">
+        <h1>Dusty Dial</h1>
+        <p>Radio, open all night</p>
+      </div>
+    </header>
+
+    <section class="radio" id="radio">
+      <div class="dial">
+        <div class="glow"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+
+      <div class="now">
+        <p id="stationName">Dusty Dial</p>
+        <p id="status">Tap the big knob to start</p>
+      </div>
+
+      <div class="controls">
+        <button class="knob small" id="prev" aria-label="Previous station">&#9664;</button>
+        <button class="knob big" id="power" aria-label="Play or pause"><span></span></button>
+        <button class="knob small" id="next" aria-label="Next station">&#9654;</button>
+      </div>
+
+      <label class="vol">
+        Volume
+        <input type="range" id="volume" min="0" max="100" value="70">
+      </label>
+
+      <div class="grille" id="grille" aria-hidden="true"></div>
+    </section>
+
+    <ul class="stations" id="stations"></ul>
+
+    <div class="add">
+      <input type="url" id="linkInput" placeholder="Paste a YouTube link" aria-label="YouTube link">
+      <button id="addBtn">Add station</button>
+    </div>
+    <p class="hint" id="hint"></p>
+
+    <div id="yt" class="yt"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

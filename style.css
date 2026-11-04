@@ -1,0 +1,132 @@
+:root{
+  --ink:#170d07; --walnut:#2a190f; --oak:#4b2d19;
+  --brass:#c8963e; --brass-dk:#7d5a1c;
+  --paper:#ead9ab; --blood:#a0301d; --glow:#ffb23e;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;
+  font-family:"Courier Prime",monospace;
+  color:var(--paper);
+  background:radial-gradient(ellipse at 50% 0,#4a2b17 0,var(--ink) 70%) fixed;
+  overflow-x:hidden;
+}
+.saloon{max-width:520px;margin:0 auto;padding:0 16px 56px}
+
+/* Hanging sign: the one thing that swings on its own */
+.sign{
+  position:relative;width:min(78%,300px);margin:0 auto;padding-top:28px;text-align:center;
+  transform-origin:50% 0;animation:swing 5s ease-in-out infinite;
+}
+.sign::before,.sign::after{content:"";position:absolute;top:0;width:3px;height:28px;background:var(--brass-dk)}
+.sign::before{left:16%}
+.sign::after{right:16%}
+.sign-board{
+  padding:12px 10px;border:3px solid var(--brass);border-radius:6px;
+  background:linear-gradient(var(--oak),var(--walnut));box-shadow:0 12px 26px #000a;
+}
+.sign h1{font:400 2.1rem/1 Rye,serif;color:var(--glow);text-shadow:0 0 14px #ffb23e66}
+.sign p{margin-top:6px;font-size:.85rem;opacity:.85}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* Radio cabinet */
+.radio{
+  margin-top:28px;padding:18px;border:3px solid var(--brass-dk);border-radius:22px 22px 14px 14px;
+  background:repeating-linear-gradient(92deg,#4b2d19 0 14px,#3f2414 14px 15px,#52321c 15px 31px);
+  box-shadow:inset 0 0 0 3px #0006,0 26px 44px #000b;
+}
+.dial{
+  position:relative;height:96px;overflow:hidden;border:4px solid var(--brass);border-radius:12px;
+  background:linear-gradient(#f3dfa8,#c9a45c);box-shadow:inset 0 0 24px #5a3a0e;
+}
+.dial::before{
+  content:"";position:absolute;left:6%;right:6%;top:40px;height:28px;opacity:.7;
+  background:repeating-linear-gradient(90deg,#3a2210 0 2px,transparent 2px 14px);
+}
+.dial::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,#fff7 0,transparent 35%);
+}
+.glow{
+  position:absolute;inset:0;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle at 50% 60%,#ffb23ecc,transparent 70%);
+}
+.needle{
+  position:absolute;top:8px;bottom:8px;left:8%;width:3px;background:var(--blood);
+  box-shadow:0 0 8px #ff5a3a;transition:left .9s cubic-bezier(.3,1.6,.5,1);
+}
+.radio.on .glow{opacity:1;animation:flicker 3s infinite}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.85}50%{opacity:1}70%{opacity:.9}}
+
+/* Tuning jitter, only after you press a button */
+.radio.tuning .dial{animation:jitter .6s}
+@keyframes jitter{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-3px)}40%{transform:translateX(3px)}
+  60%{transform:translateX(-2px)}80%{transform:translateX(2px)}
+}
+
+.now{
+  margin:14px 0;padding:10px;text-align:center;background:var(--ink);
+  border:2px solid var(--brass-dk);border-radius:8px;
+}
+#stationName{font:400 1.35rem Rye,serif;color:var(--glow)}
+#status{min-height:1.3em;font-size:.9rem;opacity:.8}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:22px}
+.knob{
+  display:grid;place-items:center;cursor:pointer;color:var(--ink);border:3px solid var(--brass-dk);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f2cf84,var(--brass) 55%,var(--brass-dk));
+  box-shadow:0 5px 0 #4a3210,0 10px 16px #0008;transition:transform .12s,box-shadow .12s;
+}
+.knob:active{transform:translateY(4px);box-shadow:0 1px 0 #4a3210}
+.knob.small{width:48px;height:48px;font-size:.9rem}
+.knob.big{width:82px;height:82px}
+.knob.big span{width:6px;height:30px;border-radius:3px;background:var(--ink);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.radio.on .knob.big span{transform:rotate(90deg)}
+
+.vol{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.9rem}
+.vol input{flex:1;accent-color:var(--brass)}
+
+.grille{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:18px;padding:6px;background:var(--ink);border-radius:8px}
+.grille i{
+  flex:1;height:100%;border-radius:2px;transform:scaleY(.1);transform-origin:bottom;
+  background:linear-gradient(var(--glow),var(--brass-dk));transition:transform .4s;
+}
+.radio.playing .grille i{animation:eq var(--d,.8s) ease-in-out infinite alternate;animation-delay:var(--w,0s)}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+
+/* Station list */
+.stations{list-style:none;padding:0;margin-top:24px;display:grid;gap:10px}
+.st{
+  width:100%;display:flex;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;
+  font:inherit;text-align:left;color:var(--paper);background:var(--walnut);
+  border:2px solid var(--brass-dk);border-radius:10px;transition:transform .15s,background .25s;
+}
+.st:active{transform:scale(.98)}
+.st[aria-current="true"]{background:var(--blood);border-color:var(--brass)}
+
+.add{display:flex;gap:8px;margin-top:20px}
+.add input{
+  flex:1;min-width:0;padding:12px;font:inherit;color:var(--paper);background:var(--ink);
+  border:2px solid var(--brass-dk);border-radius:8px;
+}
+.add button{
+  padding:12px 14px;font:700 .95rem "Courier Prime",monospace;cursor:pointer;color:var(--ink);
+  background:var(--brass);border:0;border-radius:8px;
+}
+.hint{min-height:1.3em;margin-top:8px;font-size:.85rem;color:var(--glow)}
+.yt{position:fixed;left:-9999px;width:1px;height:1px}
+
+/* Floating dust in the lamp light */
+.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.dust i{
+  position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;
+  background:#ffd98a;opacity:0;animation:rise linear infinite;
+}
+@keyframes rise{10%{opacity:.5}100%{transform:translate(var(--x),-105vh);opacity:0}}
+
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
