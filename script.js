@@ -1,6 +1,6 @@
 // ---- Stations: swap the IDs with your own YouTube video/live IDs ----
 const stations = [
-  { name: "Lofi Porch",     id: "jfKfPfyJRdk" },
+  { name: "Lofi Porch",     id: "3PFJ9SETS4M" },
   { name: "Midnight Study", id: "5qap5aO4i9A" },
   { name: "Neon Synth",     id: "4xDzrJKXOOY" }
 ];
